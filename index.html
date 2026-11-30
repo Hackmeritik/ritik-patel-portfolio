@@ -166,6 +166,10 @@
       .rise.d3 { animation-delay: 0.23s; } .rise.d4 { animation-delay: 0.32s; }
       .rise.d5 { animation-delay: 0.41s; } .rise.d6 { animation-delay: 0.5s; }
 
+      /* ===== Gentle scroll reveal: sections fade and rise as they enter the viewport ===== */
+      .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+      .reveal.in { opacity: 1; transform: translateY(0); }
+
       /* ===== Socials ===== */
       #soc .logos { margin-top: 2px; gap: 10px 22px; }
       #soc .logo { font-size: 13.5px; }
@@ -328,94 +332,6 @@
       }
       .foot-note { color: var(--muted); font-size: 13px; margin: 18px 0 0; }
       .foot-note a { color: var(--muted); }
-      /* End-of-tour pill (reference): sits in the footer once the build finishes */
-      .built-pill {
-        margin: 26px auto 0;
-        display: inline-flex; align-items: center; gap: 12px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        padding: 7px 8px 7px 16px;
-        font-size: 12.5px; color: var(--muted);
-      }
-      .built-pill[hidden] { display: none; }
-      .built-pill b { color: var(--foreground); font-weight: 600; }
-      .built-pill button {
-        border: 0; border-radius: 999px; cursor: pointer;
-        font: 600 12px var(--sans);
-        padding: 6px 13px;
-        background: var(--foreground); color: var(--background);
-      }
-      .built-pill button:active { transform: scale(0.95); }
-
-      /* ===== Build-in state: layers stay hidden until the swarm "builds" them ===== */
-      body.building .rise { animation: none; }
-      body.building :is([data-layer], .pfp, #role, .uline, .sec h2, #soc .logo, .chip, .contact-lede, .contact-sub, .contact-actions .btn, .quote, .quote-by, .mark, .foot-note, .more-projects):not(.built) { opacity: 0; }
-      :is([data-layer], .pfp, #role, .uline, .sec h2, #soc .logo, .chip, .contact-lede, .contact-sub, .contact-actions .btn, .quote, .quote-by, .mark, .foot-note, .more-projects).built { animation: layerIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-      @keyframes layerIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-      #soc .logo.built { animation-duration: 0.3s; }
-
-      /* ===== Swarm intro (reference signature animation) ===== */
-      #swarmcv { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
-      .scan {
-        z-index: 60; opacity: 0; pointer-events: none;
-        background: #8da7ff; height: 2px;
-        position: fixed; top: 0; left: 0; right: 0;
-        transform: translateY(-12px);
-        box-shadow: 0 0 30px 6px rgba(141, 167, 255, 0.5);
-      }
-      .scan.go { animation: scanmove 1.6s cubic-bezier(0.3, 0.6, 0.3, 1) 0.15s both; }
-      @keyframes scanmove {
-        0% { opacity: 0; transform: translateY(-12px); }
-        12% { opacity: 1; }
-        88% { opacity: 1; }
-        100% { opacity: 0; transform: translateY(100vh); }
-      }
-      @keyframes swarm-click { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
-      .selbox {
-        position: fixed; z-index: 70; pointer-events: none;
-        border: 1.5px solid #7aa2ff;
-        opacity: 0; transition: opacity 0.24s;
-      }
-      .selbox.on { opacity: 1; }
-      .selbox .tag {
-        position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%);
-        background: #5b7fe0; color: #fff; font: 500 10px var(--sans);
-        padding: 2px 7px; border-radius: 4px; white-space: nowrap;
-      }
-      #hud {
-        position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
-        z-index: 90;
-        display: none; align-items: center; gap: 12px;
-        background: rgba(18, 18, 20, 0.82);
-        -webkit-backdrop-filter: blur(14px) saturate(1.4);
-        backdrop-filter: blur(14px) saturate(1.4);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 999px;
-        padding: 8px 10px 8px 14px;
-        font-size: 12px; color: var(--muted);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-        max-width: calc(100vw - 24px);
-        pointer-events: none;
-      }
-      #hud button { pointer-events: auto; }
-      #hud.show { display: flex; }
-      #hud .avs { flex: none; display: flex; }
-      #hud .avs i { border: 2px solid var(--background); border-radius: 50%; width: 14px; height: 14px; margin-left: -4px; }
-      #hud .avs i:first-child { margin-left: 0; }
-      #hud .n b { color: var(--foreground); font-weight: 600; }
-      #hud .bar { background: var(--border); border-radius: 2px; flex: none; width: clamp(36px, 8vw, 96px); height: 3px; overflow: hidden; }
-      #hud .bar i { background: var(--foreground); width: 0; height: 100%; transition: width 0.2s; display: block; }
-      #hud .st { color: var(--foreground); min-width: 84px; font-weight: 600; }
-      #hud button {
-        border: 0; border-radius: 999px; cursor: pointer;
-        font: 600 12px var(--sans);
-        padding: 7px 14px;
-        background: var(--foreground); color: var(--background);
-      }
-      #hud button.ghost { background: rgba(255, 255, 255, 0.1); color: var(--foreground); }
-      #hud button:active { transform: scale(0.95); }
-
       /* ===== Valid submissions + blog ===== */
       .vs-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 4px; }
       .vs-head h2 { margin-bottom: 0; }
@@ -528,49 +444,23 @@
         .rule::before, .rule::after { display: none; }
         .row { grid-template-columns: 40px minmax(0, 1fr); }
         .row .d { grid-area: 3 / 2; white-space: normal; }
-        #hud .n.hide-s, #hud .avs { display: none; }
-        #hud .st { min-width: 0; }
-        /* Compact HUD on phones (the reference's own #hud.min mode): status only, fully click-through */
-        #hud .bar, #hud button { display: none; }
         .mark { white-space: normal; }
         /* Smoother, lighter motion on small screens: longer, softer eases, shorter travel */
         .rise { animation-duration: 0.95s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.21, 1); }
         @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        :is([data-layer], .pfp, #role, .uline, .sec h2, #soc .logo, .chip, .contact-lede, .contact-sub, .contact-actions .btn, .quote, .quote-by, .mark, .foot-note, .more-projects).built { animation-duration: 0.65s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.21, 1); }
-        @keyframes layerIn { from { opacity: 0; transform: translateY(6px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .role .role-visual > span { transition-duration: 0.5s; }
-        .scan { box-shadow: 0 0 16px 3px rgba(141, 167, 255, 0.45); }
-        .scan.go { animation-duration: 1.9s; }
+        /* Reveal travels less and eases softer on small screens */
+        .reveal { transform: translateY(10px); transition-duration: 0.85s; transition-timing-function: cubic-bezier(0.22, 0.61, 0.21, 1); }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .rise { animation: none; }
-        #swarmcv, .scan, #hud { display: none !important; }
+        .reveal { opacity: 1; transform: none; transition: none; }
         *, *::before, *::after { animation-duration: 0.01s !important; transition-duration: 0.01s !important; }
       }
     </style>
   </head>
   <body>
-    <script>
-      // Mark the page as "building" before content parses, so layers start hidden and the swarm reveals them (skipped for reduced motion)
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.body.classList.add('building');
-        window.__swarmFallback = window.setTimeout(function () { document.body.classList.remove('building'); }, 25000);
-      }
-    </script>
-    <!-- Swarm intro layers (decorative; page content is fully visible underneath) -->
-    <div class="scan" id="scan" aria-hidden="true"></div>
-    <canvas id="swarmcv" aria-hidden="true"></canvas>
-    <div id="hud" role="status" aria-label="Intro animation controls">
-      <span class="avs" aria-hidden="true"><i style="background:#f06449"></i><i style="background:#f2b134"></i><i style="background:#e56399"></i><i style="background:#7bc47f"></i><i style="background:#4ea8de"></i><i style="background:#b388eb"></i><i style="background:#ffd166"></i></span>
-      <span class="n hide-s"><b id="swAgents">18 agents</b></span>
-      <span class="n"><span id="swDone">0</span> / <span id="swAll">0</span> layers</span>
-      <span class="bar" aria-hidden="true"><i id="swBar"></i></span>
-      <span class="st" id="swStatus">Touring</span>
-      <button type="button" id="bPause">Pause</button>
-      <button type="button" class="ghost" id="bSkip">Skip</button>
-    </div>
-
     <div class="frame">
 
 <!-- ================= HERO ================= -->
@@ -889,7 +779,6 @@
       <footer class="sec">
         <div class="mark" aria-hidden="true">Ritik Patel / hackmeritik</div>
         <p class="foot-note">&copy; 2026 Ritik Patel &middot; <a href="https://hackmeritik.in" target="_blank" rel="noopener">hackmeritik.in</a></p>
-        <div class="built-pill" id="builtPill" hidden><span>Built · <b>18 agents</b></span><button type="button" id="bReplay">Replay</button></div>
       </footer>
 
     </div>
@@ -994,329 +883,21 @@
           });
         }
 
-        /* ---------- Swarm intro: 18 agent cursors build the page layer by layer (reference signature) ---------- */
-        var cv = document.getElementById('swarmcv');
-        var hud = document.getElementById('hud');
-        var scan = document.getElementById('scan');
-        var layerSel = '[data-layer], .pfp, #role, .uline, .sec h2, #soc .logo, .chip, .contact-lede, .contact-sub, .contact-actions .btn, .quote, .quote-by, .mark, .foot-note, .more-projects';
-        if (reduced || !cv.getContext) {
-          document.body.classList.remove('building');
-          if (window.__swarmFallback) window.clearTimeout(window.__swarmFallback);
-          cv.remove(); hud.remove(); if (scan) scan.remove();
-          return;
-        }
-        if (window.__swarmFallback) window.clearTimeout(window.__swarmFallback);
-
-        var ctx = cv.getContext('2d');
-        var smallScreen = window.matchMedia('(max-width: 700px)').matches;
-        var DPR = Math.min(smallScreen ? 1.5 : 2, window.devicePixelRatio || 1);
-        function sizeCanvas() {
-          cv.width = Math.round(window.innerWidth * DPR);
-          cv.height = Math.round(window.innerHeight * DPR);
-          cv.style.width = window.innerWidth + 'px';
-          cv.style.height = window.innerHeight + 'px';
-        }
-        sizeCanvas();
-
-        var NAMES = ['Layout', 'Type', 'Color', 'Motion', 'Content', 'Window'];
-        var COLORS = ['#f06449', '#f2b134', '#e56399', '#7bc47f', '#4ea8de', '#b388eb', '#ff8fab', '#ffd166', '#8ecae6', '#a7c957', '#f4a261', '#e9c46a', '#90e0a8', '#ffadad', '#caffbf', '#9bf6ff', '#ffc6ff', '#fdffb6'];
-        document.getElementById('swAgents').textContent = COLORS.length + ' agents';
-
-        // Layers: every buildable element, in page order — content stays hidden until a cursor "builds" it
-        var layers = Array.prototype.slice.call(document.querySelectorAll(layerSel));
-        var total = layers.length;
-        document.getElementById('swAll').textContent = total;
-        var doneEl = document.getElementById('swDone');
-        var barEl = document.getElementById('swBar');
-        var statusEl = document.getElementById('swStatus');
-
-        function makeCursors() {
-          return COLORS.map(function (color, i) {
-            return {
-              name: NAMES[i] || null, color: color,
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
-              el: null, fx: Math.random(), fy: Math.random(),
-              wx: Math.random() * window.innerWidth, wy: Math.random() * window.innerHeight,
-              ring: 0, assignedAt: 0,
-              speed: (0.06 + Math.random() * 0.07) * (smallScreen ? 0.8 : 1),
-              delay: i * 60
-            };
-          });
-        }
-        var cursors = makeCursors();
-
-        var builtCount = 0;
-        var STEP = smallScreen ? 120 : 75;
-        var startT = performance.now();
-        var lastStep = startT;
-        var boxes = [];
-        var paused = false, pauseAt = 0, finished = false, finishQueued = false, raf = 0;
-        var mode = 'auto';
-        var lastFrameT = startT;
-
-        function setTarget(c, el, fx, fy, now) { c.el = el; c.fx = fx; c.fy = fy; c.assignedAt = now; }
-
-        function targetPoint(c) {
-          var vw = window.innerWidth, vh = window.innerHeight;
-          if (c.el && document.contains(c.el)) {
-            var r = c.el.getBoundingClientRect();
-            return {
-              x: Math.max(6, Math.min(vw - 46, r.left + c.fx * r.width)),
-              y: Math.max(6, Math.min(vh - 58, r.top + c.fy * r.height))
-            };
-          }
-          return { x: c.wx, y: c.wy };
-        }
-
-        function buildNext(now) {
-          if (builtCount >= total) return;
-          var el = layers[builtCount];
-          el.classList.add('built');
-          boxes.push({ el: el, until: now + 800 });
-          var fxs = [0.04, 0.96, 0.5], fys = [0.08, 0.9, 0.04];
-          for (var k = 0; k < 3; k++) {
-            setTarget(cursors[(builtCount * 3 + k) % cursors.length], el, fxs[k], fys[k], now);
-          }
-          builtCount++;
-          // The social links build as one group, in a single step
-          while (builtCount < total && el.matches('#soc .logo') && layers[builtCount].matches('#soc .logo')) {
-            layers[builtCount].classList.add('built');
-            boxes.push({ el: layers[builtCount], until: now + 800 });
-            builtCount++;
-          }
-          doneEl.textContent = builtCount;
-          barEl.style.width = (builtCount / total * 100).toFixed(1) + '%';
-        }
-
-        function rr(x, y, w, h, r) {
-          ctx.beginPath();
-          ctx.moveTo(x + r, y);
-          ctx.arcTo(x + w, y, x + w, y + h, r);
-          ctx.arcTo(x + w, y + h, x, y + h, r);
-          ctx.arcTo(x, y + h, x, y, r);
-          ctx.arcTo(x, y, x + w, y, r);
-          ctx.closePath();
-        }
-
-        function drawBoxes(now) {
-          boxes = boxes.filter(function (b) { return now < b.until && document.contains(b.el); });
-          boxes.forEach(function (b) {
-            var r = b.el.getBoundingClientRect();
-            if (r.bottom < -10 || r.top > window.innerHeight + 10 || r.width < 4) return;
-            var fade = Math.min(1, (b.until - now) / 250);
-            ctx.save();
-            ctx.globalAlpha = fade;
-            ctx.fillStyle = 'rgba(96, 140, 255, 0.09)';
-            ctx.fillRect(r.left - 3, r.top - 3, r.width + 6, r.height + 6);
-            ctx.strokeStyle = '#7aa2ff';
-            ctx.lineWidth = 1.4;
-            ctx.strokeRect(r.left - 3, r.top - 3, r.width + 6, r.height + 6);
-            ctx.fillStyle = '#ffffff';
-            var pts = [
-              [r.left - 3, r.top - 3], [r.left + r.width / 2, r.top - 3], [r.right + 3, r.top - 3],
-              [r.right + 3, r.top + r.height / 2], [r.right + 3, r.bottom + 3],
-              [r.left + r.width / 2, r.bottom + 3], [r.left - 3, r.bottom + 3], [r.left - 3, r.top + r.height / 2]
-            ];
-            pts.forEach(function (p) { ctx.fillRect(p[0] - 3, p[1] - 3, 6, 6); ctx.strokeRect(p[0] - 3, p[1] - 3, 6, 6); });
-            var label = Math.round(r.width) + ' × ' + Math.round(r.height);
-            ctx.font = '600 10px Inter, sans-serif';
-            var tw = ctx.measureText(label).width + 12;
-            var tx = Math.max(4, Math.min(window.innerWidth - tw - 4, r.left + r.width / 2 - tw / 2));
-            var ty = r.bottom + 10;
-            if (ty + 18 > window.innerHeight) ty = r.top - 28;
-            if (ty > 2) {
-              rr(tx, ty, tw, 17, 4);
-              ctx.fillStyle = '#5b7fe0';
-              ctx.fill();
-              ctx.fillStyle = '#ffffff';
-              ctx.fillText(label, tx + 6, ty + 12);
-            }
-            ctx.restore();
-          });
-        }
-
-        function drawCursor(c) {
-          ctx.save();
-          ctx.translate(c.x, c.y);
-          if (!c.name) ctx.scale(0.8, 0.8);
-          ctx.beginPath();
-          ctx.moveTo(0, 0); ctx.lineTo(0, 15); ctx.lineTo(4.2, 11.2); ctx.lineTo(7, 17.6);
-          ctx.lineTo(9.4, 16.6); ctx.lineTo(6.6, 10.4); ctx.lineTo(12.2, 10.4);
-          ctx.closePath();
-          ctx.fillStyle = c.color;
-          ctx.fill();
-          ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.stroke();
-          if (c.ring > 0) {
-            ctx.beginPath();
-            ctx.arc(2, 2, 4 + (1 - c.ring) * 14, 0, Math.PI * 2);
-            ctx.strokeStyle = c.color;
-            ctx.globalAlpha = c.ring * 0.8;
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
-            ctx.globalAlpha = 1;
-          }
-          if (c.name) {
-            ctx.font = '600 10px Inter, sans-serif';
-            var w = ctx.measureText(c.name).width + 12;
-            rr(10, 14, w, 16, 7);
-            ctx.fillStyle = c.color;
-            ctx.fill();
-            ctx.fillStyle = '#101012';
-            ctx.fillText(c.name, 16, 25.5);
-          }
-          ctx.restore();
-        }
-
-        function frame(now) {
-          if (finished) return;
-          raf = requestAnimationFrame(frame);
-          if (paused) { lastFrameT = now; return; }
-          // Delta-time easing: motion speed stays constant whether the display runs at 60Hz, 90Hz or 120Hz, and dropped frames no longer cause jumps
-          var dt = Math.min(50, Math.max(1, now - lastFrameT));
-          lastFrameT = now;
-          var ease = dt / 16.667;
-
-          if (now - startT > 120 && now - lastStep >= STEP) {
-            buildNext(now);
-            lastStep = now;
-            if (builtCount >= total && !finishQueued) {
-              finishQueued = true;
-              window.setTimeout(function () { finish(false); }, 900);
-            }
-          }
-
-          // Auto-scroll: keep the layer currently being built in view, like the reference
-          if (mode === 'auto' && builtCount > 0 && total > 0) {
-            var el = layers[Math.min(builtCount, total - 1)];
-            var r0 = el.getBoundingClientRect();
-            var maxS = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-            var desired = Math.max(0, Math.min(maxS, window.scrollY + r0.top - window.innerHeight * 0.36));
-            var diff = desired - window.scrollY;
-            if (Math.abs(diff) > 2) {
-              var sf = 1 - Math.pow(1 - (smallScreen ? 0.05 : 0.075), ease);
-              var ny = window.scrollY + diff * sf;
-              // On phones, step instantly and let the lerp above do the smoothing — CSS smooth-scroll would fight every per-frame scrollTo and judder
-              if (smallScreen) window.scrollTo({ top: ny, left: 0, behavior: 'instant' });
-              else window.scrollTo(0, ny);
-            }
-          }
-
-          ctx.resetTransform();
-          ctx.clearRect(0, 0, cv.width, cv.height);
-          ctx.scale(DPR, DPR);
-          drawBoxes(now);
-
-          cursors.forEach(function (c, i) {
-            if (now - startT < c.delay) return;
-            if (now - c.assignedAt > 1100) {
-              // Swarm around the layer currently being built (auto-scroll keeps it in view);
-              // targeting far-below layers would clamp every cursor onto the bottom edge
-              var curEl = layers[Math.min(Math.max(builtCount - 1, 0), total - 1)];
-              var curR = curEl ? curEl.getBoundingClientRect() : null;
-              if (curR && curR.bottom > -80 && curR.top < window.innerHeight + 80 && Math.random() < 0.65) {
-                setTarget(c, curEl, Math.random(), Math.random(), now);
-              } else {
-                c.el = null;
-                c.wx = 20 + Math.random() * (window.innerWidth - 60);
-                c.wy = 20 + Math.random() * (window.innerHeight - 60);
-                c.assignedAt = now;
+        /* ---------- Gentle scroll reveal: each section fades and rises as it comes into view ---------- */
+        if (!reduced && 'IntersectionObserver' in window) {
+          var revealIO = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                en.target.classList.add('in');
+                revealIO.unobserve(en.target);
               }
-            }
-            var p = targetPoint(c);
-            var k = 1 - Math.pow(1 - c.speed, ease);
-            c.x += (p.x - c.x) * k;
-            c.y += (p.y - c.y) * k;
-            if (Math.abs(p.x - c.x) < 4 && Math.abs(p.y - c.y) < 4 && c.ring <= 0 && Math.random() < 0.03) c.ring = 1;
-            if (c.ring > 0) c.ring = Math.max(0, c.ring - 0.05 * ease);
-            drawCursor(c);
+            });
+          }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+          document.querySelectorAll('.sec:not(#hero)').forEach(function (el) {
+            el.classList.add('reveal');
+            revealIO.observe(el);
           });
         }
-
-        var pill = document.getElementById('builtPill');
-        var pauseBtn = document.getElementById('bPause');
-
-        function finish(skipped) {
-          if (finished) return;
-          finished = true;
-          cancelAnimationFrame(raf);
-          layers.forEach(function (el) { el.classList.add('built'); });
-          doneEl.textContent = total;
-          barEl.style.width = '100%';
-          statusEl.textContent = skipped ? 'Skipped' : 'Build complete';
-          // The tour scrolls down the page as it builds — bring the visitor back up to the top at the end
-          var goTop = skipped || mode === 'auto';
-          window.setTimeout(function () {
-            if (goTop) window.scrollTo({ top: 0, behavior: 'smooth' });
-            document.body.classList.remove('building');
-            hud.style.transition = 'opacity 0.5s';
-            hud.style.opacity = '0';
-            cv.style.transition = 'opacity 0.5s';
-            cv.style.opacity = '0';
-            window.setTimeout(function () {
-              hud.classList.remove('show');
-              hud.style.opacity = '';
-              hud.style.transition = '';
-              cv.style.display = 'none';
-              cv.style.opacity = '';
-              cv.style.transition = '';
-              if (scan) scan.classList.remove('go');
-              if (pill) pill.hidden = false;
-            }, 550);
-          }, skipped ? 200 : 500);
-        }
-
-        function startTour() {
-          layers.forEach(function (el) { el.classList.remove('built'); });
-          boxes = [];
-          builtCount = 0;
-          paused = false; finished = false; finishQueued = false;
-          mode = 'auto';
-          cursors = makeCursors();
-          doneEl.textContent = '0';
-          barEl.style.width = '0%';
-          statusEl.textContent = 'Touring';
-          pauseBtn.textContent = 'Pause';
-          if (pill) pill.hidden = true;
-          document.body.classList.add('building');
-          cv.style.display = '';
-          hud.classList.add('show');
-          if (scan) { scan.classList.remove('go'); void scan.offsetWidth; scan.classList.add('go'); }
-          startT = performance.now();
-          lastStep = startT;
-          lastFrameT = startT;
-          raf = requestAnimationFrame(frame);
-        }
-
-        if (pill) {
-          document.getElementById('bReplay').addEventListener('click', function () {
-            window.scrollTo({ top: 0, behavior: 'instant' });
-            startTour();
-          });
-        }
-
-        startTour();
-
-        document.getElementById('bSkip').addEventListener('click', function () { finish(true); });
-        document.getElementById('bPause').addEventListener('click', function (e) {
-          if (finished) return;
-          paused = !paused;
-          if (paused) { pauseAt = performance.now(); statusEl.textContent = 'Paused'; e.target.textContent = 'Play'; }
-          else { lastStep = performance.now(); statusEl.textContent = mode === 'manual' ? 'Manual' : 'Touring'; e.target.textContent = 'Pause'; }
-        });
-        // Visitor scrolling switches the intro to Manual mode (reference behaviour) — it does not kill the build
-        function goManual() {
-          if (!finished && mode === 'auto') {
-            mode = 'manual';
-            if (!paused) statusEl.textContent = 'Manual';
-          }
-        }
-        window.addEventListener('wheel', goManual, { passive: true });
-        window.addEventListener('touchmove', goManual, { passive: true });
-        window.addEventListener('keydown', function (e) {
-          if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].indexOf(e.key) !== -1) goManual();
-        });
-        window.addEventListener('resize', sizeCanvas);
       })();
     </script>
   </body>
