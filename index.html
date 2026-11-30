@@ -497,6 +497,14 @@
         /* Compact HUD on phones (the reference's own #hud.min mode): status only, fully click-through */
         #hud .bar, #hud button { display: none; }
         .mark { white-space: normal; }
+        /* Smoother, lighter motion on small screens: longer, softer eases, shorter travel */
+        .rise { animation-duration: 0.95s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.21, 1); }
+        @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        :is([data-layer], .pfp, #role, .uline, .sec h2, #soc .logo, .chip, .contact-lede, .contact-sub, .contact-actions .btn, .quote, .quote-by, .mark, .foot-note, .more-projects).built { animation-duration: 0.65s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.21, 1); }
+        @keyframes layerIn { from { opacity: 0; transform: translateY(6px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .role .role-visual > span { transition-duration: 0.5s; }
+        .scan { box-shadow: 0 0 16px 3px rgba(141, 167, 255, 0.45); }
+        .scan.go { animation-duration: 1.9s; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -556,7 +564,7 @@
         <div class="logos">
           <span class="magnetic-wrapper"><a class="logo magnetic-content" href="https://github.com/hackmeritik" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></i>GitHub</a></span>
           <span class="magnetic-wrapper"><a class="logo magnetic-content" href="https://www.linkedin.com/in/hackmeritik/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></i>LinkedIn</a></span>
-          <span class="magnetic-wrapper"><a class="logo magnetic-content" href="https://medium.com/@hackmeritik" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42c1.87 0 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg></i>Medium</a></span>
+          <span class="magnetic-wrapper"><a class="logo magnetic-content" href="mailto:ritikpatel2812@gmail.com"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.236-10 6.25L2 8.236V6h20v2.236z"/></svg></i>Contact</a></span>
           <span class="magnetic-wrapper"><a class="logo magnetic-content" href="https://www.youtube.com/@hackmeritik" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i>YouTube</a></span>
           <span class="magnetic-wrapper"><a class="logo magnetic-content" href="https://hackmeritik.in" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></i>hackmeritik.in</a></span>
         </div>
@@ -575,8 +583,8 @@
         </div>
         <div class="row" data-layer>
           <span class="tile">02</span>
-          <div><b>Security Researcher &amp; CTF Player <span class="org">· TryHackMe &amp; Medium</span></b>
-          <small>Ranked in the top 6% globally on TryHackMe and competing in advanced CTFs, while publishing vulnerability research and disclosure write-ups.</small></div>
+          <div><b>Security Researcher &amp; CTF Player <span class="org">· TryHackMe</span></b>
+          <small>Ranked in the top 6% globally on TryHackMe and competing in advanced CTFs.</small></div>
           <span class="d">Present</span>
         </div>
         <div class="row" data-layer>
@@ -805,10 +813,6 @@
           <span class="w-title">The Bug Blog — 7 findings, written up</span>
           <span class="w-date">Blog page &#8599;</span>
         </a>
-        <a class="w-row" href="https://medium.com/@hackmeritik" target="_blank" rel="noopener" data-layer>
-          <span class="w-title">Vulnerability research &amp; disclosure write-ups</span>
-          <span class="w-date">Medium &#8599;</span>
-        </a>
         <a class="w-row" href="https://www.youtube.com/@hackmeritik" target="_blank" rel="noopener" data-layer>
           <span class="w-title">Cybersecurity &amp; bug bounty videos</span>
           <span class="w-date">YouTube &#8599;</span>
@@ -921,7 +925,8 @@
         if (window.__swarmFallback) window.clearTimeout(window.__swarmFallback);
 
         var ctx = cv.getContext('2d');
-        var DPR = Math.min(2, window.devicePixelRatio || 1);
+        var smallScreen = window.matchMedia('(max-width: 700px)').matches;
+        var DPR = Math.min(smallScreen ? 1.5 : 2, window.devicePixelRatio || 1);
         function sizeCanvas() {
           cv.width = Math.round(window.innerWidth * DPR);
           cv.height = Math.round(window.innerHeight * DPR);
@@ -951,7 +956,7 @@
               el: null, fx: Math.random(), fy: Math.random(),
               wx: Math.random() * window.innerWidth, wy: Math.random() * window.innerHeight,
               ring: 0, assignedAt: 0,
-              speed: 0.06 + Math.random() * 0.07,
+              speed: (0.06 + Math.random() * 0.07) * (smallScreen ? 0.8 : 1),
               delay: i * 60
             };
           });
@@ -959,12 +964,13 @@
         var cursors = makeCursors();
 
         var builtCount = 0;
-        var STEP = 75;
+        var STEP = smallScreen ? 120 : 75;
         var startT = performance.now();
         var lastStep = startT;
         var boxes = [];
         var paused = false, pauseAt = 0, finished = false, finishQueued = false, raf = 0;
         var mode = 'auto';
+        var lastFrameT = startT;
 
         function setTarget(c, el, fx, fy, now) { c.el = el; c.fx = fx; c.fy = fy; c.assignedAt = now; }
 
@@ -1082,7 +1088,11 @@
         function frame(now) {
           if (finished) return;
           raf = requestAnimationFrame(frame);
-          if (paused) return;
+          if (paused) { lastFrameT = now; return; }
+          // Delta-time easing: motion speed stays constant whether the display runs at 60Hz, 90Hz or 120Hz, and dropped frames no longer cause jumps
+          var dt = Math.min(50, Math.max(1, now - lastFrameT));
+          lastFrameT = now;
+          var ease = dt / 16.667;
 
           if (now - startT > 120 && now - lastStep >= STEP) {
             buildNext(now);
@@ -1100,7 +1110,13 @@
             var maxS = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
             var desired = Math.max(0, Math.min(maxS, window.scrollY + r0.top - window.innerHeight * 0.36));
             var diff = desired - window.scrollY;
-            if (Math.abs(diff) > 2) window.scrollTo(0, window.scrollY + diff * 0.075);
+            if (Math.abs(diff) > 2) {
+              var sf = 1 - Math.pow(1 - (smallScreen ? 0.05 : 0.075), ease);
+              var ny = window.scrollY + diff * sf;
+              // On phones, step instantly and let the lerp above do the smoothing — CSS smooth-scroll would fight every per-frame scrollTo and judder
+              if (smallScreen) window.scrollTo({ top: ny, left: 0, behavior: 'instant' });
+              else window.scrollTo(0, ny);
+            }
           }
 
           ctx.resetTransform();
@@ -1125,10 +1141,11 @@
               }
             }
             var p = targetPoint(c);
-            c.x += (p.x - c.x) * c.speed;
-            c.y += (p.y - c.y) * c.speed;
+            var k = 1 - Math.pow(1 - c.speed, ease);
+            c.x += (p.x - c.x) * k;
+            c.y += (p.y - c.y) * k;
             if (Math.abs(p.x - c.x) < 4 && Math.abs(p.y - c.y) < 4 && c.ring <= 0 && Math.random() < 0.03) c.ring = 1;
-            if (c.ring > 0) c.ring = Math.max(0, c.ring - 0.05);
+            if (c.ring > 0) c.ring = Math.max(0, c.ring - 0.05 * ease);
             drawCursor(c);
           });
         }
@@ -1184,6 +1201,7 @@
           if (scan) { scan.classList.remove('go'); void scan.offsetWidth; scan.classList.add('go'); }
           startT = performance.now();
           lastStep = startT;
+          lastFrameT = startT;
           raf = requestAnimationFrame(frame);
         }
 
